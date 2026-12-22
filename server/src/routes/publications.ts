@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as cheerio from 'cheerio';
+import { loadHtml } from '../lib/html';
 import pool, { inTransaction } from '../db';
 import { HttpError } from '../lib/httpError';
 import { setMainFeed } from '../lib/feeds';
@@ -59,7 +59,7 @@ router.post('/import-opml', requireEditor, async (req, res) => {
 
   let outlines: { name: string; homepage: string; feedUrl: string }[];
   try {
-    const $ = cheerio.load(opml, { xmlMode: true });
+    const $ = loadHtml(opml, { xmlMode: true });
     outlines = $('outline[xmlUrl]').toArray().map(el => {
       const node = $(el);
       const xmlUrl = (node.attr('xmlUrl') ?? '').trim();
