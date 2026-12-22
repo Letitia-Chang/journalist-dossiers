@@ -1,5 +1,5 @@
 import axios from 'axios';
-import * as cheerio from 'cheerio';
+import { loadHtml } from '../lib/html';
 import Parser from 'rss-parser';
 import pool from '../db';
 import { clip } from '../lib/clip';
@@ -26,7 +26,7 @@ const USUALLY_NOT = /^(about([-_].*)?|contact([-_]us)?|advertis(e|ing)([-_].*)?|
 /** Links on a homepage worth trying for a feed: matching sections first, then a few others. */
 export function sectionCandidates(html: string, homepage: string, topics: Topics): [string, string][] {
   const base = new URL(homepage);
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   const matched = new Map<string, string>();
   const others = new Map<string, string>();
 

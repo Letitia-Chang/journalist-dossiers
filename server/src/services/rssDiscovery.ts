@@ -8,7 +8,7 @@
  */
 
 import axios from 'axios';
-import * as cheerio from 'cheerio';
+import { loadHtml } from '../lib/html';
 import RssParser from 'rss-parser';
 import { botUserAgent, isAllowedByRobots } from '../lib/http';
 
@@ -55,7 +55,7 @@ async function extractFeedFromHtml(baseUrl: string): Promise<string | null> {
       headers: { 'User-Agent': botUserAgent() },
       maxRedirects: 3,
     });
-    const $ = cheerio.load(res.data);
+    const $ = loadHtml(res.data);
     const rssLink = $('link[rel="alternate"]').filter((_i, el) => {
       const type = $(el).attr('type') || '';
       return type.includes('rss') || type.includes('atom');

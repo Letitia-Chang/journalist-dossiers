@@ -6,7 +6,7 @@
  */
 
 import axios from 'axios';
-import * as cheerio from 'cheerio';
+import { loadHtml } from '../lib/html';
 import pool from '../db';
 import { personName } from '../lib/personName';
 import { botUserAgent, isAllowedByRobots } from '../lib/http';
@@ -47,7 +47,7 @@ function normalizeBase(url: string): string {
   } catch { return url.replace(/\/$/, ''); }
 }
 function extractNamesFromHtml(html: string, _baseUrl: string): string[] {
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   const names = new Set<string>();
   $('a[href]').each((_i, el) => {
     const href = $(el).attr('href') || '';

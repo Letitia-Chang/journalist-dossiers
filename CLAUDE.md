@@ -18,6 +18,8 @@ Tests need `DATABASE_URL` pointing at any local Postgres server. They create, mi
 
 - Every AI prompt about fit or story reads the company profile via `profileToPrompt()` (`server/src/lib/companyProfile.ts`). Never hard-code company details or example companies into prompts or UI copy.
 - Scores carry a rationale and evidence URLs; evidence is filtered to the journalist's recorded articles (`parseScoringResponse`).
+- Parse third-party HTML with `loadHtml()` (`server/src/lib/html.ts`), not `cheerio.load` directly.
+- CI fails on high or critical advisories in production dependencies. An exception goes in `.github/audit-allowlist.json` with a reason and an expiry date.
 - Fetching third-party pages goes through `server/src/lib/http.ts` (honest User-Agent, robots.txt).
 - Every query on an organization's data is scoped by `org_id` from the JWT. Roles: member < admin < owner (`requireRole`).
 - Migrations are CommonJS files in `server/migrations`; add new ones, don't edit old ones.
