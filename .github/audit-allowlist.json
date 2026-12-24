@@ -4,5 +4,17 @@
     "package": "parse5",
     "reason": "cheerio 1.2.0 (latest) still depends on parse5 7. Every HTML parse goes through server/src/lib/html.ts, which removes the lone surrogates this advisory needs, and is covered by tests/html.test.ts. Remove this entry when cheerio ships parse5 >= 8.1.1.",
     "expires": "2027-03-31"
+  },
+  {
+    "id": "GHSA-42h4-gpjh-8xhf",
+    "package": "domutils",
+    "reason": "Fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) can't use. removeSubsets() is slow only when a query starts from many context nodes; every query on third-party HTML in server/src (rssDiscovery, staffPageScanner, categoryFeedDiscovery, the OPML import) is a $(selector) from the single document root, so it gets one node. Remove this entry when cheerio depends on domutils >= 4.1.0.",
+    "expires": "2027-03-31"
+  },
+  {
+    "id": "GHSA-67qx-9g9r-35qr",
+    "package": "domutils",
+    "reason": "Affects domutils getFeed() (htmlparser2's parseFeed), which the app never calls: feeds are not parsed with htmlparser2. Fixed only in domutils 4.1.0, which cheerio 1.2.0 (latest) can't use. Remove this entry when cheerio depends on domutils >= 4.1.0.",
+    "expires": "2027-03-31"
   }
 ]
